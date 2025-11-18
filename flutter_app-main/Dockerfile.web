@@ -1,0 +1,14 @@
+FROM nginx:stable-alpine
+
+# This Dockerfile expects a pre-built Flutter web folder at `build/web` in the build context.
+# For local development or CI where you want the Dockerfile to perform the Flutter build,
+# restore the multi-stage builder (previously used) and ensure the builder stage completes.
+
+# Replace default nginx config with our SPA-friendly config
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Copy pre-built web output ( produced by `flutter build web` )
+COPY build/web /usr/share/nginx/html
+
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
